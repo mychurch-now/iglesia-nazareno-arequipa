@@ -43,7 +43,7 @@
       overflow-x: hidden;
     }
 
-    /* Cuadrícula arquitectónica sutil como en tu imagen de referencia */
+    /* Cuadrícula arquitectónica sutil */
     .bg-grid-pattern {
       background-size: 84px 84px;
       background-image: 
@@ -51,7 +51,7 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     }
 
-    /* Difuminados profundos hacia el negro (característicos de la referencia) */
+    /* Difuminados profundos hacia el negro */
     .hero-vignette {
       background: 
         linear-gradient(180deg, rgba(8, 9, 7, 0.62) 0%, rgba(8, 9, 7, 0.28) 38%, rgba(8, 9, 7, 0.90) 78%, #080907 100%),
@@ -100,7 +100,7 @@
 </head>
 <body class="bg-grid-pattern antialiased selection:bg-[#9AA844] selection:text-black">
 
-  <!-- ==================== HERO SECTION CON TU IMAGEN Y LOGO ==================== -->
+  <!-- ==================== HERO SECTION ==================== -->
   <header class="relative min-h-[90vh] flex flex-col justify-between overflow-hidden">
     <!-- Imagen de fondo principal -->
     <div class="absolute inset-0 z-0">
@@ -109,7 +109,6 @@
         alt="El Buen Pastor" 
         class="w-full h-full object-cover object-[center_28%] scale-105 brightness-90 contrast-105"
       />
-      <!-- Capa de difuminados oscuros para fundir la imagen con el fondo negro -->
       <div class="absolute inset-0 hero-vignette"></div>
     </div>
 
@@ -168,7 +167,7 @@
           </span>
         </h1>
 
-        <!-- Versículo Juan 3:16 con estética editorial y resplandor cálido -->
+        <!-- Versículo Juan 3:16 -->
         <blockquote class="relative pl-5 sm:pl-6 border-l-2 border-[#9AA844]/80 max-w-2xl">
           <p class="font-serif italic text-xl sm:text-2xl md:text-[27px] text-stone-100 leading-relaxed drop-shadow">
             «Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.»
@@ -193,11 +192,10 @@
             <label for="districtFilter" class="block text-[10px] uppercase tracking-wider text-stone-400">Distrito en Arequipa</label>
             <select id="districtFilter" onchange="filterSedes()" class="w-full bg-transparent text-sm text-white font-medium focus:outline-none cursor-pointer">
               <option value="all" class="bg-[#12140E] text-white">Todas las sedes (6)</option>
-              <option value="Yanahuara" class="bg-[#12140E] text-white">Yanahuara (Umacollo)</option>
               <option value="Cercado" class="bg-[#12140E] text-white">Cercado (La Puerta Abierta)</option>
-              <option value="Cerro Colorado" class="bg-[#12140E] text-white">Cerro Colorado (Zamacola / Alto Libertad)</option>
-              <option value="Paucarpata" class="bg-[#12140E] text-white">Paucarpata (Huacsapata)</option>
-              <option value="Por confirmar" class="bg-[#12140E] text-white">Príncipe de Paz</option>
+              <option value="Yanahuara" class="bg-[#12140E] text-white">Yanahuara (Umacollo)</option>
+              <option value="Cerro Colorado" class="bg-[#12140E] text-white">Cerro Colorado (Alto Libertad / Zamácola)</option>
+              <option value="Paucarpata" class="bg-[#12140E] text-white">Paucarpata (Huacsapata / Príncipe de Paz)</option>
             </select>
           </div>
         </div>
@@ -211,7 +209,7 @@
               <option value="all" class="bg-[#12140E] text-white">Cualquier día de la semana</option>
               <option value="Domingo" class="bg-[#12140E] text-white">Domingos</option>
               <option value="Sábado" class="bg-[#12140E] text-white">Sábados</option>
-              <option value="Semana" class="bg-[#12140E] text-white">Miércoles / Jueves / Viernes</option>
+              <option value="Semana" class="bg-[#12140E] text-white">Martes / Miércoles / Jueves / Viernes</option>
             </select>
           </div>
         </div>
@@ -230,7 +228,6 @@
 
   <!-- ==================== SECCIÓN DE SEDES EN AREQUIPA ==================== -->
   <main id="sedes" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-24">
-    <!-- Resplandor ambiental difuminado -->
     <div class="ambient-glow w-[500px] h-[500px] rounded-full absolute -top-20 -left-40"></div>
 
     <!-- Encabezado de Sección -->
@@ -297,67 +294,68 @@
   </div>
 
   <script>
-    // Datos exactos de Direcciones.pdf + cada imagen única para las 6 sedes
+    // Orden solicitado:
+    // 1. Puerta Abierta | 2. Umacollo | 3. Alto Libertad | 4. Zamácola | 5. Huacsapata | 6. Príncipe de Paz
     const sedesData = [
-      {
-        nombre: "Iglesia del Nazareno de Umacollo",
-        distrito: "Yanahuara",
-        direccion: "María Nieves y Bustamante 112, Arequipa 04013",
-        mapsUrl: "https://maps.app.goo.gl/9w9umkvEBfyMr11M7",
-        horarios: "Miércoles (7:00 p. m. – 9:00 p. m.), viernes (10:00 a. m. – 12:00 m.), sábado (4:00 p. m. – 6:00 p. m.) y domingo (10:00 a. m. – 12:00 m.)",
-        diasTags: ["Domingo", "Sábado", "Semana"],
-        imagen: "img/sede-cordero.jpg",
-        badge: "Yanahuara"
-      },
       {
         nombre: "Iglesia del Nazareno - La Puerta Abierta",
         distrito: "Cercado",
         direccion: "Sebastián Barranca 305, Arequipa 04001",
         mapsUrl: "https://maps.app.goo.gl/828SMommYAETAm1h7",
-        horarios: "Jueves y sábado (5:30 p. m. – 8:00 p. m.), domingo (10:00 a. m. – 12:30 p. m.)",
-        diasTags: ["Domingo", "Sábado", "Semana"],
-        imagen: "img/sede-ensenanza.jpg",
+        horarios: "Sábado: 5:30 p. m. (JNI) • Domingo: 10:00 a. m. (Dominical)",
+        diasTags: ["Domingo", "Sábado"],
+        imagen: "img/sede-puerta-abierta.jpg",
         badge: "Cercado"
       },
       {
-        nombre: "Iglesia del Nazareno Príncipe de Paz",
-        distrito: "Por confirmar",
-        direccion: "Dirección por confirmar en Arequipa",
-        mapsUrl: "",
-        horarios: "Domingo (10:30 a. m.)",
-        diasTags: ["Domingo"],
-        imagen: "img/sede-cena.jpg",
-        badge: "Arequipa"
-      },
-      {
-        nombre: "Iglesia del Nazareno Zamacola",
-        distrito: "Cerro Colorado",
-        direccion: "Yapura 501, Arequipa 04017",
-        mapsUrl: "https://maps.app.goo.gl/r9NziUHJrLHK3VN38",
-        horarios: "Consultar horarios localmente",
-        diasTags: [],
-        imagen: "img/sede-camino-luz.jpg",
-        badge: "Cerro Colorado"
+        nombre: "Iglesia del Nazareno de Umacollo",
+        distrito: "Yanahuara",
+        direccion: "María Nieves y Bustamante 112, Arequipa 04013",
+        mapsUrl: "https://maps.app.goo.gl/9w9umkvEBfyMr11M7",
+        horarios: "Miércoles: 7:00 p. m. – 9:00 p. m. • Viernes: 10:00 a. m. – 12:00 m. • Sábado: 4:00 p. m. – 6:00 p. m. • Domingo: 10:00 a. m. – 12:00 m.",
+        diasTags: ["Domingo", "Sábado", "Semana"],
+        imagen: "img/sede-umacollo.jpg",
+        badge: "Yanahuara"
       },
       {
         nombre: "Iglesia del Nazareno Alto Libertad",
         distrito: "Cerro Colorado",
         direccion: "Av. San Martín 802, Arequipa 04014",
         mapsUrl: "https://maps.app.goo.gl/Eddn9mPva33sgBzn6",
-        horarios: "Consultar horarios localmente",
-        diasTags: [],
-        imagen: "img/sede-aguas.jpg",
+        horarios: "Miércoles: 7:00 p. m. (2do Culto) • Sábado: 4:00 p. m. (Jóvenes y Adolescentes) • Domingo: 9:30 a. m. (Culto General)",
+        diasTags: ["Domingo", "Sábado", "Semana"],
+        imagen: "img/sede-alto-libertad.jpg",
+        badge: "Cerro Colorado"
+      },
+      {
+        nombre: "Iglesia del Nazareno Zamácola",
+        distrito: "Cerro Colorado",
+        direccion: "Yapura 501, Arequipa 04017",
+        mapsUrl: "https://maps.app.goo.gl/r9NziUHJrLHK3VN38",
+        horarios: "Martes: 7:00 p. m. (Culto de Oración) • Sábado: 4:45 p. m. (Adolescentes y Jóvenes) • Domingo: 10:00 a. m. (Escuela Dominical) y 11:00 a. m. (Culto General)",
+        diasTags: ["Domingo", "Sábado", "Semana"],
+        imagen: "img/sede-zamacola.jpg",
         badge: "Cerro Colorado"
       },
       {
         nombre: "Iglesia del Nazareno Huacsapata",
         distrito: "Paucarpata",
-        direccion: "HG9C+G2R, Paucarpata 04008 (zona de Huacsapata)",
-        mapsUrl: "https://maps.app.goo.gl/nNcREnpbHPv4znEZ8",
-        horarios: "Consultar horarios localmente",
-        diasTags: [],
-        imagen: "img/sede-olivo.jpg",
+        direccion: "HG9C+G2R, Paucarpata 04008 (Zona de Huacsapata)",
+        mapsUrl: "https://maps.google.com/?q=-16.438856,-71.524475",
+        horarios: "Martes: 5:00 p. m. (Culto de Oración) • Domingo: 10:00 a. m. (Culto General)",
+        diasTags: ["Domingo", "Semana"],
+        imagen: "img/sede-huacsapata.jpg",
         badge: "Paucarpata"
+      },
+      {
+        nombre: "Iglesia del Nazareno Príncipe de Paz",
+        distrito: "Paucarpata",
+        direccion: "Coordenadas: -16.438856, -71.524475 (Arequipa)",
+        mapsUrl: "https://maps.google.com/?q=-16.438856,-71.524475",
+        horarios: "Martes: 5:00 p. m. (Culto de Oración) • Sábado: 4:00 p. m. (Culto de Jóvenes y Adolescentes) • Domingo: 10:00 a. m. (Culto General)",
+        diasTags: ["Domingo", "Sábado", "Semana"],
+        imagen: "img/sede-cena.jpg",
+        badge: "Jose Luis Bustamante y Rivero"
       }
     ];
 
@@ -498,7 +496,6 @@
       modal.classList.remove('flex');
     }
 
-    // Inicializar al cargar
     document.addEventListener('DOMContentLoaded', () => {
       renderSedes(sedesData);
       lucide.createIcons();
