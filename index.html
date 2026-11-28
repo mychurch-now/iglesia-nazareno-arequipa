@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Iglesia del Nazareno — Arequipa</title>
-  <meta name="description" content="Iglesia del Nazareno en Arequipa. Juan 3:16 - Direcciones, horarios de culto y ubicación de nuestras sedes." />
+  <meta name="description" content="Iglesia del Nazareno en Arequipa. Juan 3:16 - Direcciones, horarios de culto, mapa interactivo y contacto por WhatsApp." />
   
   <!-- Tipografías Google Fonts: Plus Jakarta Sans (moderna y limpia) + Cormorant Garamond (solemne para el versículo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Librería QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Leaflet (Mapa Interactivo) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
     tailwind.config = {
@@ -96,6 +99,30 @@
       filter: invert(1) contrast(1.65) brightness(1.15);
       mix-blend-mode: screen;
     }
+
+    /* Mapa oscuro sin dependencia de API Key */
+    #map {
+      background: #0d0f0a;
+      z-index: 10;
+    }
+    #map .leaflet-tile-pane {
+      filter: invert(93%) hue-rotate(180deg) brightness(0.92) contrast(1.06);
+    }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #141710;
+      color: #F4F4F0;
+      border: 1px solid rgba(154, 168, 68, 0.45);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+    }
+    .leaflet-popup-close-button {
+      color: #A8B09C !important;
+    }
+    .custom-pin {
+      background: #9AA844;
+      border: 2.5px solid #080907;
+      border-radius: 9999px;
+      box-shadow: 0 0 14px rgba(154, 168, 68, 0.85);
+    }
   </style>
 </head>
 <body class="bg-grid-pattern antialiased selection:bg-[#9AA844] selection:text-black">
@@ -130,7 +157,9 @@
 
       <div class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wider text-stone-300 uppercase">
         <a href="#mensaje" class="hover:text-white transition">Mensaje</a>
-        <a href="#sedes" class="hover:text-white transition">Sedes en Arequipa</a>
+        <a href="#sedes" class="hover:text-white transition">Sedes</a>
+        <a href="#mapa-sedes" class="hover:text-white transition">Mapa</a>
+        <a href="#whatsapp" class="hover:text-white transition">WhatsApp</a>
       </div>
 
       <button 
@@ -227,7 +256,7 @@
   </header>
 
   <!-- ==================== SECCIÓN DE SEDES EN AREQUIPA ==================== -->
-  <main id="sedes" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-24">
+  <main id="sedes" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16">
     <div class="ambient-glow w-[500px] h-[500px] rounded-full absolute -top-20 -left-40"></div>
 
     <!-- Encabezado de Sección -->
@@ -244,6 +273,94 @@
       <!-- Las tarjetas se generan dinámicamente -->
     </div>
   </main>
+
+  <!-- ==================== MAPA INTERACTIVO ==================== -->
+  <section id="mapa-sedes" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#B5C454]">Ubicación Geográfica</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mt-1">Mapa interactivo en Arequipa</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-400">Selecciona una sede o haz clic en un marcador</p>
+    </div>
+
+    <div id="mapQuickButtons" class="flex flex-wrap gap-2 mb-4"></div>
+
+    <div class="rounded-2xl overflow-hidden border border-[#9AA844]/35 bg-[#10120D] shadow-2xl">
+      <div id="map" class="w-full h-[380px] sm:h-[440px]"></div>
+    </div>
+  </section>
+
+  <!-- ==================== NÚMEROS DE CONTACTO WHATSAPP ==================== -->
+  <section id="whatsapp" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-24">
+    <div class="sede-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="ambient-glow w-[380px] h-[380px] rounded-full absolute -right-24 -bottom-24"></div>
+
+      <div class="relative z-10 max-w-2xl mb-8">
+        <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#B5C454]">Atención Directa</span>
+        <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight mt-1">Contacto directo por WhatsApp</h2>
+        <p class="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
+          Comunícate con nosotros a través de cualquiera de estos números:
+        </p>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a 
+          href="https://wa.me/51932472953?text=Hola%2C%20bendiciones.%20Quisiera%20informaci%C3%B3n%20sobre%20la%20Iglesia%20del%20Nazareno%20en%20Arequipa."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl p-5 bg-black/55 hover:bg-[#9AA844]/15 border border-white/10 hover:border-[#9AA844]/70 transition duration-200 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#9AA844]/15 border border-[#9AA844]/35 flex items-center justify-center text-[#B5C454] group-hover:bg-[#9AA844] group-hover:text-black transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-widest text-stone-400">WhatsApp</span>
+              <span class="text-base font-semibold text-white tracking-wide">932 472 953</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-[#B5C454] transition shrink-0"></i>
+        </a>
+
+        <a 
+          href="https://wa.me/51993553591?text=Hola%2C%20bendiciones.%20Quisiera%20informaci%C3%B3n%20sobre%20la%20Iglesia%20del%20Nazareno%20en%20Arequipa."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl p-5 bg-black/55 hover:bg-[#9AA844]/15 border border-white/10 hover:border-[#9AA844]/70 transition duration-200 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#9AA844]/15 border border-[#9AA844]/35 flex items-center justify-center text-[#B5C454] group-hover:bg-[#9AA844] group-hover:text-black transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-widest text-stone-400">WhatsApp</span>
+              <span class="text-base font-semibold text-white tracking-wide">993 553 591</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-[#B5C454] transition shrink-0"></i>
+        </a>
+
+        <a 
+          href="https://wa.me/51925813307?text=Hola%2C%20bendiciones.%20Quisiera%20informaci%C3%B3n%20sobre%20la%20Iglesia%20del%20Nazareno%20en%20Arequipa."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl p-5 bg-black/55 hover:bg-[#9AA844]/15 border border-white/10 hover:border-[#9AA844]/70 transition duration-200 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#9AA844]/15 border border-[#9AA844]/35 flex items-center justify-center text-[#B5C454] group-hover:bg-[#9AA844] group-hover:text-black transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-widest text-stone-400">WhatsApp</span>
+              <span class="text-base font-semibold text-white tracking-wide">925 813 307</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-[#B5C454] transition shrink-0"></i>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="relative z-10 border-t border-white/[0.07] bg-[#060705]">
@@ -303,7 +420,9 @@
         horarios: "Sábado: 5:30 p. m. (JNI) • Domingo: 10:00 a. m. (Dominical)",
         diasTags: ["Domingo", "Sábado"],
         imagen: "img/sede-puerta-abierta.jpg",
-        badge: "Cercado"
+        badge: "Cercado",
+        mapLabel: "La Puerta Abierta",
+        coords: [-16.3956, -71.5298]
       },
       {
         nombre: "Iglesia del Nazareno de Umacollo",
@@ -313,7 +432,9 @@
         horarios: "Miércoles: 7:00 p. m. – 9:00 p. m. • Viernes: 10:00 a. m. – 12:00 m. • Sábado: 4:00 p. m. – 6:00 p. m. • Domingo: 10:00 a. m. – 12:00 m.",
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-umacollo.jpg",
-        badge: "Yanahuara"
+        badge: "Yanahuara",
+        mapLabel: "Umacollo",
+        coords: [-16.3948, -71.5446]
       },
       {
         nombre: "Iglesia del Nazareno Alto Libertad",
@@ -323,7 +444,9 @@
         horarios: "Miércoles: 7:00 p. m. (2do Culto) • Sábado: 4:00 p. m. (Jóvenes y Adolescentes) • Domingo: 9:30 a. m. (Culto General)",
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-alto-libertad.jpg",
-        badge: "Cerro Colorado"
+        badge: "Cerro Colorado",
+        mapLabel: "Alto Libertad",
+        coords: [-16.3642, -71.5525]
       },
       {
         nombre: "Iglesia del Nazareno Zamácola",
@@ -333,7 +456,9 @@
         horarios: "Martes: 7:00 p. m. (Culto de Oración) • Sábado: 4:45 p. m. (Adolescentes y Jóvenes) • Domingo: 10:00 a. m. (Escuela Dominical) y 11:00 a. m. (Culto General)",
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-zamacola.jpg",
-        badge: "Cerro Colorado"
+        badge: "Cerro Colorado",
+        mapLabel: "Zamácola",
+        coords: [-16.3735, -71.5608]
       },
       {
         nombre: "Iglesia del Nazareno Huacsapata",
@@ -343,7 +468,9 @@
         horarios: "Martes: 5:00 p. m. (Culto de Oración) • Domingo: 10:00 a. m. (Culto General)",
         diasTags: ["Domingo", "Semana"],
         imagen: "img/sede-huacsapata.jpg",
-        badge: "Paucarpata"
+        badge: "Paucarpata",
+        mapLabel: "Huacsapata",
+        coords: [-16.4312, -71.5048]
       },
       {
         nombre: "Iglesia del Nazareno Príncipe de Paz",
@@ -353,9 +480,14 @@
         horarios: "Martes: 5:00 p. m. (Culto de Oración) • Sábado: 4:00 p. m. (Culto de Jóvenes y Adolescentes) • Domingo: 10:00 a. m. (Culto General)",
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-cena.jpg",
-        badge: "Arequipa"
+        badge: "Arequipa",
+        mapLabel: "Príncipe de Paz",
+        coords: [-16.438856, -71.524475]
       }
     ];
+
+    let mapInstance = null;
+    const markersByIndex = {};
 
     function renderSedes(lista) {
       const grid = document.getElementById('sedesGrid');
@@ -368,6 +500,7 @@
 
       lista.forEach((sede) => {
         const hasMap = sede.mapsUrl && sede.mapsUrl.trim() !== "";
+        const globalIndex = sedesData.indexOf(sede);
         
         const card = document.createElement('article');
         card.className = 'sede-card rounded-2xl overflow-hidden flex flex-col justify-between group';
@@ -428,6 +561,16 @@
               </span>
             `}
 
+            ${sede.coords ? `
+              <button 
+                onclick="focusSedeOnMap(${globalIndex})"
+                title="Ver en mapa interactivo"
+                class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#9AA844]/20 border border-white/10 hover:border-[#9AA844]/50 text-stone-300 hover:text-[#D4DF8B] transition cursor-pointer"
+              >
+                <i data-lucide="map" class="w-4 h-4"></i>
+              </button>
+            ` : ''}
+
             <button 
               onclick="copyAddress('${sede.direccion.replace(/'/g, "\\'")}')"
               title="Copiar dirección"
@@ -442,6 +585,66 @@
       });
 
       lucide.createIcons();
+    }
+
+    function initMap() {
+      if (typeof L === 'undefined') return;
+
+      mapInstance = L.map('map', {
+        center: [-16.3988, -71.5369],
+        zoom: 12,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(mapInstance);
+
+      const quickButtonsContainer = document.getElementById('mapQuickButtons');
+      const pinIcon = L.divIcon({
+        className: 'custom-pin',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      sedesData.forEach((sede, index) => {
+        if (!sede.coords) return;
+
+        const marker = L.marker(sede.coords, { icon: pinIcon }).addTo(mapInstance);
+        const mapLinkHtml = sede.mapsUrl 
+          ? `<a href="${sede.mapsUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;padding:6px 10px;border-radius:8px;background:#9AA844;color:#080907;font-weight:600;font-size:11px;text-decoration:none;">Abrir en Google Maps</a>`
+          : '';
+
+        marker.bindPopup(`
+          <div style="min-width:190px;font-family:'Plus Jakarta Sans',sans-serif;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:#B5C454;font-weight:600;">${sede.badge}</div>
+            <div style="font-size:13px;font-weight:600;color:#ffffff;margin-top:2px;">${sede.nombre}</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.4;">${sede.direccion}</div>
+            ${mapLinkHtml}
+          </div>
+        `);
+
+        markersByIndex[index] = marker;
+
+        const btn = document.createElement('button');
+        btn.className = 'px-3.5 py-1.5 rounded-full bg-[#141710] hover:bg-[#9AA844] text-stone-200 hover:text-black border border-[#9AA844]/35 text-xs font-medium transition cursor-pointer';
+        btn.textContent = sede.mapLabel;
+        btn.onclick = () => focusSedeOnMap(index, false);
+        quickButtonsContainer.appendChild(btn);
+      });
+    }
+
+    function focusSedeOnMap(index, shouldScroll = true) {
+      const sede = sedesData[index];
+      const marker = markersByIndex[index];
+      if (!sede || !sede.coords || !mapInstance || !marker) return;
+
+      if (shouldScroll) {
+        document.getElementById('mapa-sedes').scrollIntoView({ behavior: 'smooth' });
+      }
+      mapInstance.setView(sede.coords, 15, { animate: true });
+      marker.openPopup();
     }
 
     function filterSedes() {
@@ -496,9 +699,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSedes(sedesData);
+      initMap();
       lucide.createIcons();
     });
   </script>
 </body>
 </html>
-```[cite: 13]
