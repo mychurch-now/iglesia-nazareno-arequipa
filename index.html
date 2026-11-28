@@ -100,10 +100,13 @@
       mix-blend-mode: screen;
     }
 
-    /* Estilo oscuro para popups y controles de Leaflet */
+    /* Estilo oscuro para el mapa de OpenStreetMap sin depender de API Keys */
     #map {
       background: #0d0f0a;
       z-index: 10;
+    }
+    #map .leaflet-tile-pane {
+      filter: invert(93%) hue-rotate(180deg) brightness(0.92) contrast(1.06);
     }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
       background: #141710;
@@ -118,7 +121,7 @@
       background: #9AA844;
       border: 2.5px solid #080907;
       border-radius: 9999px;
-      box-shadow: 0 0 14px rgba(154, 168, 68, 0.75);
+      box-shadow: 0 0 14px rgba(154, 168, 68, 0.85);
     }
   </style>
 </head>
@@ -415,7 +418,7 @@
   </div>
 
   <script>
-    // Datos exactos de Direcciones.pdf + coordenadas aproximadas en Arequipa para el mapa interactivo
+    // Datos exactos de Direcciones.pdf + coordenadas en Arequipa para el mapa interactivo
     const sedesData = [
       {
         nombre: "Iglesia del Nazareno de Umacollo",
@@ -426,6 +429,7 @@
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-cordero.jpg",
         badge: "Yanahuara",
+        mapLabel: "Umacollo",
         coords: [-16.3948, -71.5446]
       },
       {
@@ -437,6 +441,7 @@
         diasTags: ["Domingo", "Sábado", "Semana"],
         imagen: "img/sede-ensenanza.jpg",
         badge: "Cercado",
+        mapLabel: "La Puerta Abierta",
         coords: [-16.3956, -71.5298]
       },
       {
@@ -448,6 +453,7 @@
         diasTags: ["Domingo"],
         imagen: "img/sede-cena.jpg",
         badge: "Arequipa",
+        mapLabel: "Príncipe de Paz",
         coords: null
       },
       {
@@ -459,6 +465,7 @@
         diasTags: [],
         imagen: "img/sede-camino-luz.jpg",
         badge: "Cerro Colorado",
+        mapLabel: "Zamacola",
         coords: [-16.3735, -71.5608]
       },
       {
@@ -470,6 +477,7 @@
         diasTags: [],
         imagen: "img/sede-aguas.jpg",
         badge: "Cerro Colorado",
+        mapLabel: "Alto Libertad",
         coords: [-16.3642, -71.5525]
       },
       {
@@ -481,6 +489,7 @@
         diasTags: [],
         imagen: "img/sede-olivo.jpg",
         badge: "Paucarpata",
+        mapLabel: "Huacsapata",
         coords: [-16.4312, -71.5048]
       }
     ];
@@ -591,8 +600,8 @@
         scrollWheelZoom: false
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
       }).addTo(mapInstance);
 
@@ -624,7 +633,7 @@
 
         const btn = document.createElement('button');
         btn.className = 'px-3.5 py-1.5 rounded-full bg-[#141710] hover:bg-[#9AA844] text-stone-200 hover:text-black border border-[#9AA844]/35 text-xs font-medium transition cursor-pointer';
-        btn.textContent = sede.badge;
+        btn.textContent = sede.mapLabel;
         btn.onclick = () => focusSedeOnMap(index, false);
         quickButtonsContainer.appendChild(btn);
       });
